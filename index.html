@@ -589,7 +589,7 @@ const V={
  wipe:()=>[hd('ابدأ من الأول'),[`<div class="sp"><div class="pic">${I('arrows-clockwise')}</div><h2>تمسح كل حاجة؟</h2><p>هيتمسح اسمك وتقدمك ودرجاتك وشهاداتك من الموبايل ده، ومش هينفع ترجّعهم.</p></div>`,`<div class="nt">${I('lightbulb')}<div>لو عندك شهادة، <b>احفظ صورتها الأول</b>.</div></div>`,`<button class="lk1" data-do="reset">أيوه، امسح وابدأ من الأول</button>`],ft(btn('لأ، ارجع','cover'))],
  cover:()=>[hd('أهلًا بيك',reg()?home:''),[`<div class="cv">${COVER}<h1>${BOOK}</h1><p>من الصفر، خطوة بخطوة، وبالعامية.</p></div>`,...(lost()?[lostHtml()]:[]),`<div class="by">البرنامج من إعداد: <b>${AUTHOR}</b></div>`,`<div class="dis">برنامج تدريبي مستقل، مش تابع لأي شركة. المعلومات اتراجعت في ${REVIEWED}.</div>`,...(reg()?[`<div style="display:flex;justify-content:center;gap:28px;flex-wrap:wrap"><button class="lk1" data-do="who">غيّر الاسم أو الصورة</button><button class="lk1" data-do="wipeAsk">ابدأ من الأول</button></div>`]:[])],ft(btn(reg()?'كمّل التدريب':'يلا نبدأ',reg()?'cont':'who'))],
  who:()=>[hd('اختار صورتك'),[`<div class="sp"><h2>مين هيتدرب معانا؟</h2><p>الصورة دي هتظهر جنب كلامك.</p></div>`,`<div class="pk">${AV.map((a,i)=>`<button class="${S.av===i?'on':''}" aria-pressed="${S.av===i}" data-av="${i}">${a[1]}${a[0]}</button>`).join('')}</div>`],S.av==null?`<footer class="ft"><button class="pv" data-do="cover">${PV}السابق</button><div class="hint">اختار صورتك</div></footer>`:ft(btn('التالي','name'),'cover')],
- name:()=>[hd('اسمك'),[`<form id="nf" class="nm"><label for="nm">اكتب اسمك</label><input id="nm" name="nm" maxlength="30" autocomplete="name" enterkeyhint="done" value="${esc(S.draft||S.name)}" placeholder="مثلًا: أحمد محمود"><p id="er" role="alert"></p></form>`,`<div class="dis">اسمك هيظهر في الشهادة، وبيتحفظ على جهازك بس.</div>`],ft(btn('التالي','saveName'),'who')],
+ name:()=>[hd('اسمك'),[`<form id="nf" class="nm"><label for="nm">اكتب اسمك</label><input id="nm" name="nm" maxlength="30" autocomplete="name" enterkeyhint="done" value="${esc(S.draft||S.name)}" placeholder="مثلًا: أحمد محمود"><p id="er" role="alert"></p></form>`,`<div class="dis">اسمك هيظهر في الشهادة، وبيتحفظ على جهازك بس. وبنعدّ الزيارات والدروس عشان نحسّن البرنامج، من غير أسماء.</div>`],ft(btn('التالي','saveName'),'who')],
  path:()=>[hd('طريقك'),[`<div class="sp"><h2>تحب تتعلم إزاي؟</h2></div>`,
    `<button class="lv wy ${S.path==='fast'?'on':''}" data-path="fast">${I('rocket')}<span><b>السريع</b><small>للمبتدئ: سؤال واحد بعد كل درس.</small></span></button>`,
    `<button class="lv wy ${S.path==='deep'?'on':''}" data-path="deep">${I('brain')}<span><b>المحترف</b><small>تدريب أكتر وتعميق.</small></span></button>`,
@@ -677,6 +677,12 @@ function fit(sc){ // لو شاشة ثابتة أطول من المتاح، بت�
 const hintDue=()=>{const h=S.h||{n:0};if(S.view!=='run'||!S.cur||(S.cur.c||0)>=NCH||nodes()[S.cur.i]?.k!=='say')return false;return !h.n?!(h.f&&h.m):h.n===1&&h.c!==(S.cur.c||0)&&!h.f&&!h.m};
 const hintHtml=()=>`<div id="hn"><div role="dialog" aria-label="زرارين هيفيدوك"><b>زرارين هيفيدوك</b><p>${I('house')}<span><b>الخريطة:</b> تختار أي درس، أو ترجع لحاجة فاتتك.</span></p><p>${I('text-aa')}<span><b>الخط:</b> يكبّر الكلام. بعد أكبر مقاس، بيرجع للعادي.</span></p><button class="big" data-do="hintOk">تمام</button></div></div>`;
 const hintSeen=()=>{if(hintDue())S.h={...S.h,n:(S.h?.n||0)+1,c:S.cur.c||0}};
+// ---- عدّاد الزيارات (GoatCounter): أعداد بس، من غير اسم المتدرب، وعلى الموقع المنشور بس
+const GC='mahmoud-elazhary',gcOn=!!GC&&location.hostname==='mahmoud-elazhary.github.io';let gcQ=[];
+const gcSend=()=>{if(window.goatcounter?.count)while(gcQ.length)try{window.goatcounter.count(gcQ.shift())}catch(e){}};
+if(gcOn){window.goatcounter={no_onload:true};gcQ.push({path:'/ai/',title:'فتح البرنامج'});const e=document.createElement('script');e.async=true;e.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';e.src='https://gc.zgo.at/count.js';e.onload=gcSend;document.head.append(e)}
+const gcEv=(k,t)=>{if(!gcOn||S.ev?.[k])return;S.ev={...S.ev,[k]:1};gcQ.push({path:k,title:t,event:true});gcSend()};
+const gcSteps=()=>{if(!gcOn)return;if(S.view==='run'&&S.cur){const c=S.cur.c||0;if(c===EX)gcEv('3-exam','دخل امتحان');else if(c<NCH&&nodes()[S.cur.i]?.k==='say')gcEv('1-first-lesson','بدأ أول درس')}if(chDone(0))gcEv('2-chapter-1-done','خلّص الفصل الأول');if(got(0))gcEv('4-certificate-basic','نجح في الأساسيات');if(got(1))gcEv('5-certificate-pro','نجح في الاحتراف')};
 function paint(move){
   document.documentElement.style.setProperty('--f',BASEF*[1,1.15,1.3][S.fz]);
   $('#app').dataset.v=S.view;
@@ -703,6 +709,7 @@ function paint(move){
     const k=[{transform:'rotateY(0)'},{transform:'rotateY(92deg)'}],an=mv.animate(move==='fwd'?k:k.reverse(),{duration:420,easing:'cubic-bezier(.45,.05,.4,1)',fill:'both'});
     const end=()=>{old.remove();an.cancel();sc.style.zIndex=''};an.onfinish=end;setTimeout(end,650);
   }
+  try{gcSteps()}catch(e){}
   put(KEY,S);try{window.claude?.hot?.snapshot(()=>S)}catch(e){}
 }
 const where=()=>{if(S.view!=='run')return `صفحة ${pageNo()}، شاشة: `+($('.hd h1')?.textContent||S.view);const n=nodes()[S.cur.i],c=S.cur.c||0;return `صفحة ${pageNo()}، ${c===EX?'امتحان المنهج':c===CS?`حالة ${S.cur.l+1}`:`الفصل ${c+1}، المستوى ${S.cur.l+1}`}، ${partName(n.p)}: ${n.k==='say'?(typeof n.x.n==='number'?`الدرس ${n.x.n}`:`${n.x.n}، ${n.x.t}`):n.b?n.b:n.x.q||n.x[1]}`};
