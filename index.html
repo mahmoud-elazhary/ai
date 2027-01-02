@@ -773,9 +773,9 @@ t('أتمّ بنجاح برنامج',M,426,34,TX,0,500);t(BOOK,M,494,50,LT,1,600
 const X=W-84;t('موضوعات البرنامج',X,812,32,LT,0,800,360,'right');CHAPTERS.slice(0,chDone(5)?6:5).forEach((x,i)=>t(x.t.replace(/\*/g,''),X,860+i*44,27,TX,0,500,356,'right'));
 t('إعداد: '+AUTHOR,X,1196,32,LT,0,800,400,'right');t('برنامج تدريبي مستقل',X,1238,25,TX,0,500,400,'right');t(S[dk],X,1276,25,TX,0,500,400,'right');
 return c.toDataURL('image/jpeg',.93)}
-async function shareApp(){const u='https://mahmoud-elazhary.github.io/ai/',t='ما زلت تكتب كل شيء بنفسك؟ تعلّم كيف يساعدك الذكاء الاصطناعي في عملك، من هاتفك وبلغة سهلة، مجانًا:';
+async function shareApp(){const u='https://mahmoud-elazhary.github.io/ai/?v=2',t='ما زلت تكتب كل شيء بنفسك؟ تعلّم كيف يساعدك الذكاء الاصطناعي في عملك، من هاتفك وبلغة سهلة، مجانًا:';
  try{if(gcOn){gcQ.push({path:'6-share-app',title:'ضغط مشاركة البرنامج',event:true,no_session:true});gcSend()}}catch(e){}
- if(navigator.share){try{await navigator.share({text:t,url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
+ if(navigator.share){try{await navigator.share({text:t+'\n',url:u});return}catch(e){if(e&&e.name==='AbortError')return}}
  const w='https://wa.me/?text='+encodeURIComponent(t+'\n'+u);if(!window.open(w,'_blank'))location.href=w}
 async function certShare(){const say=m=>{const e=document.querySelector('.crn');if(e)e.textContent=m};
 try{const u=document.querySelector('.crt img').src,bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
